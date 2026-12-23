@@ -33,7 +33,7 @@ python -m unittest discover -s tests -v
 PRISM_ARTIFACT_DIR="$(python -c 'from phase9 import active_path; print(active_path("artifacts/mlops-run"))')" uvicorn serving.api:app --host 127.0.0.1 --port 8000
 ```
 
-Use a new empty release directory for each replay. The push-triggered and manually dispatchable MLOps workflow downloads the checksum-verified original MovieLens dataset, refits the models, verifies metrics and gates against the archived report, runs tests and uploads aggregate results. No scheduled jobs or automatic live deployment are enabled. Production requires dedicated data ingestion, persistent monitoring, authenticated routing/restart orchestration, signed artifacts, and a prospective validation dataset; the local pointer is single-writer and does not hot-swap a running backend.
+Use a new empty release directory for each replay. The push-triggered and manually dispatchable MLOps workflow downloads the checksum-verified original MovieLens dataset (official GroupLens URL, with a byte-identical HTTPS GitHub mirror as fallback on transport failure; TLS verification and the pinned SHA-256 remain mandatory), refits the models, verifies metrics and gates against the archived report, runs tests and uploads aggregate results. No scheduled jobs or automatic live deployment are enabled. Production requires dedicated data ingestion, persistent monitoring, authenticated routing/restart orchestration, signed artifacts, and a prospective validation dataset; the local pointer is single-writer and does not hot-swap a running backend.
 
 ## Phase 8: production ML engineering
 
