@@ -1,0 +1,177 @@
+{
+  "synthetic_workload": true,
+  "transport": "Actual HTTP/1.1 loopback, uvicorn single worker, warm cached slate lookup",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpus": 9,
+    "numpy": "2.3.5",
+    "httpx": "0.28.1"
+  },
+  "artifact": {
+    "schema_version": 1,
+    "artifact": "snapshot.npz",
+    "sha256": "d023441644d3020a8f8789bdb3754a33aa5e4dfe576dd0f5a9931535ed42f36d",
+    "default": "reference-v1",
+    "rollback": "popularity-v1",
+    "versions": {
+      "reference-v1": {
+        "policy": "Phase 4 pairwise ranker / 10% cold quota",
+        "status": "offline reference"
+      },
+      "popularity-v1": {
+        "policy": "Train-known popularity, seen items excluded",
+        "status": "rollback / cold user fallback"
+      }
+    },
+    "dataset_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "phase4_sha256": "82e16caea30db95b2e9bd9441c334cc93e0d154685aff59228ed4b4adf0c6823",
+    "cutoff": 889237269,
+    "training_users": 751,
+    "catalog_items": 1682,
+    "training_ratings": 79999,
+    "historical_diagnostic": {
+      "reference-v1": {
+        "ndcg_at_10": 0.15739368956746616,
+        "evaluated_users": 98
+      },
+      "popularity-v1": {
+        "ndcg_at_10": 0.15327547465451244,
+        "evaluated_users": 98
+      }
+    }
+  },
+  "request_mix": {
+    "seed": 81,
+    "requests_per_repeat": 640,
+    "cold_users": 64,
+    "k_values": [
+      5,
+      10,
+      20
+    ]
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 1920,
+      "errors": 0,
+      "throughput_rps": 543.3274226082426,
+      "p50_ms": 1.4872035000053074,
+      "p95_ms": 3.549086250019684,
+      "p99_ms": 6.292845960003034,
+      "repeats": [
+        {
+          "repeat": 1,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 1.3448120010000082,
+          "requests_per_second": 475.90295113673375
+        },
+        {
+          "repeat": 2,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 1.0441889820000085,
+          "requests_per_second": 612.915871583095
+        },
+        {
+          "repeat": 3,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 1.144779791000019,
+          "requests_per_second": 559.0594846550619
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 1920,
+      "errors": 0,
+      "throughput_rps": 978.3400626042745,
+      "p50_ms": 3.591784000008147,
+      "p95_ms": 7.031639550015711,
+      "p99_ms": 10.835877609991641,
+      "repeats": [
+        {
+          "repeat": 1,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 0.6915514559999849,
+          "requests_per_second": 925.4553575837081
+        },
+        {
+          "repeat": 2,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 0.6095861839999941,
+          "requests_per_second": 1049.8925612133069
+        },
+        {
+          "repeat": 3,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 0.6613701560000038,
+          "requests_per_second": 967.6880551592296
+        }
+      ]
+    },
+    {
+      "concurrency": 16,
+      "requests": 1920,
+      "errors": 0,
+      "throughput_rps": 744.8555561751488,
+      "p50_ms": 17.529042999996136,
+      "p95_ms": 41.73507354998235,
+      "p99_ms": 67.76456563999318,
+      "repeats": [
+        {
+          "repeat": 1,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 0.7373534580000012,
+          "requests_per_second": 867.9690765076726
+        },
+        {
+          "repeat": 2,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 0.7646063679999884,
+          "requests_per_second": 837.032003374591
+        },
+        {
+          "repeat": 3,
+          "requests": 640,
+          "errors": 0,
+          "seconds": 1.0757211540000071,
+          "requests_per_second": 594.9497205852994
+        }
+      ]
+    }
+  ],
+  "normal_monitor": {
+    "total_recommendation_requests": 6075,
+    "total_errors": 0,
+    "window_requests": 2000,
+    "window_error_rate": 0.0,
+    "window_server_p95_ms": 23.176615450007883,
+    "cold_user_share": 0.092,
+    "reference_new_item_share": 0.08993694829760404,
+    "reference_quota_violations": 0,
+    "alerts": []
+  },
+  "stress_monitor": {
+    "total_recommendation_requests": 100,
+    "total_errors": 5,
+    "window_requests": 100,
+    "window_error_rate": 0.05,
+    "window_server_p95_ms": 1.610544949987513,
+    "cold_user_share": 0.3157894736842105,
+    "reference_new_item_share": 0.1,
+    "reference_quota_violations": 0,
+    "alerts": [
+      "Cold-user mix above 20%",
+      "Error rate above 1%"
+    ]
+  }
+}

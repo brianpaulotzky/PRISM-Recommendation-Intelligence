@@ -2,6 +2,79 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 8: production ML engineering
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Measured serving benchmark](docs/phase8.json)
+
+A local FastAPI service serves versioned precomputed top-K recommendation lists (K=5,10,20) from the checksum-verified MovieLens training split. The snapshot contains 751 training-known users, 1,682 catalog items and ranks derived from 79,999 pre-cutoff ratings. Raw ratings and generated user-specific snapshot files are not committed or distributed by Pages. The Phase 4 frozen pairwise weights and validation-selected 10% minimum new-item quota (rounded to nearest integer, ties-to-even for each K) are used for the reference. Seen items are excluded; an unknown user receives train-known popularity. The earlier experimental policies are not promoted.
+
+| Registry version | Historical NDCG@10 (98 users) | Intended use |
+|---|---:|---|
+| reference-v1 | 0.157394 | Offline reference; exact Phase 4 regression match |
+| popularity-v1 | 0.153275 | Rollback and unknown-user fallback |
+
+The offline builder rejects dataset or held-out reference regression mismatch. Registry startup verifies the artifact SHA-256, schema, version, item ranges, unique lists and fallback validity. The checksum detects corruption, not a malicious replacement of both manifest and artifact; sign artifacts and verify trusted provenance for production. Explicit version selection at restart provides rollback without a public mutation endpoint. Registry metadata includes source dataset hash, Phase 4 artifact hash and historic diagnostic measures.
+
+### Serve locally
+
+```bash
+pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=2 python -m serving.build
+uvicorn serving.api:app --host 127.0.0.1 --port 8000
+```
+
+```bash
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/v1/models
+curl 'http://127.0.0.1:8000/v1/recommend/1?k=10'
+curl http://127.0.0.1:8000/v1/metrics
+```
+
+Interactive OpenAPI documentation: http://127.0.0.1:8000/docs. Invalid user IDs or unsupported K return 422; model version, known-user flag, rank, item ID and new-item flag are returned. Roll back by stopping the local process and restarting with `PRISM_MODEL_VERSION=popularity-v1 uvicorn serving.api:app --host 127.0.0.1 --port 8000`. The fallback is a separate deterministic ranking, not a newly trained system.
+
+### Docker
+
+```bash
+docker build -t prism:8 .
+docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/artifacts:/artifacts:ro" prism:8
+```
+
+Image runs as non-root and mounts the locally generated artifact read-only. No raw dataset is built into the image. CI includes a container integration smoke test using a tiny synthetic registry fixture, separate from the actual MovieLens artifact.
+
+### Measured HTTP serving benchmark
+
+Synthetic request traffic, **actual measured loopback HTTP timing** (single uvicorn worker, persistent HTTP clients, warmed cached list lookup; not simulated latencies or customer traffic). Seed 81 produces 640 requests per repeat with 10% unknown users and mixed K. Three repeats per client concurrency yield 1,920 timed requests at each level, 5,760 total. Timing includes HTTP round trip and JSON decoding; throughput includes thread scheduling, excludes prewarming. Client latencies aggregate all three repeats; throughput = total requests / total timed wall seconds. Environment: Python 3.12.16, NumPy 2.3.5, Linux x86-64, reported 9 logical CPUs (not dedicated resource allocation).
+
+| Concurrent clients | Requests | Unexpected errors | Requests/sec | P50 ms | P95 ms | P99 ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1,920 | 0 | 543.3 | 1.49 | 3.55 | 6.29 |
+| 4 | 1,920 | 0 | 978.3 | 3.59 | 7.03 | 10.84 |
+| 16 | 1,920 | 0 | 744.9 | 17.53 | 41.74 | 67.76 |
+
+The best measured throughput was at four clients, while 16 clients increased queueing/tail latency. This benchmark measures cache serving, not retrieval or model inference on demand, distributed concurrency, database/network delay, cold startup, or a production SLA. Actual timing varies by machine and load. An independent second run reproduced the NPZ bytes and all 5,760 requests succeeded; throughput at 1/4/16 clients was 502.0/760.8/824.8 req/s respectively, with P95 3.69/9.42/30.20 ms. The first run’s throughput peak at four clients is not a universal optimum.
+
+Reproduce: `python -m serving.loadtest --artifacts artifacts --output /tmp/phase8.json`. `python verify_phase8.py docs/phase8.json /tmp/phase8.json` verifies stable provenance and workload/recommendation invariants without claiming timing is deterministic.
+
+### Monitoring and architecture
+
+Normal load included 315 additional warmup requests (6,075 API recommendations in total, zero errors). The last 2,000 requests yielded 23.18 ms server-side P95, 9.2% cold-user share and zero reference quota violations. New-item slot share is 8.99% for the mixed K schedule because the quota rounds per slate (K=5 rounds to zero). In a fresh 100-request stress window, 5 intentionally invalid K requests returned 422; 30 of 95 successful requests were unknown users (31.58%). Both the >1% error-rate and >20% unknown-user-mix alerts triggered. No quota violations occurred. Thresholds are examples, not real service objectives.
+
+```mermaid
+flowchart LR
+    A[Verified MovieLens archive] --> B[Chronological build and regression check]
+    B --> C[Versioned NPZ and checksum manifest]
+    C --> D[FastAPI startup verification]
+    E[Demo request] --> D
+    D --> F[Cached reference or popularity fallback]
+    F --> G[Ranked JSON]
+    D --> H[Bounded in-process metrics]
+    I[Loopback load harness] --> D
+    I --> J[Published benchmark JSON]
+    J --> K[Static GitHub Pages dashboard]
+```
+
+This is a production-oriented local demonstration, not a hosted recommendation backend. Public GitHub Pages hosts only static diagnostics. The service has no authentication and is intended for loopback or a protected gateway. In-process monitoring is per worker and resets on restart, with no durable event logging or centralized telemetry. Real deployment would require authentication/authorization, privacy controls, rate limiting, signed model artifacts, scalable retrieval for unseen contexts, telemetry export, and the Phase 7 real-world experiment guardrails.
+
 ## Phase 7: counterfactual policy evaluation and experimentation
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 7 artifact](docs/phase7.json)

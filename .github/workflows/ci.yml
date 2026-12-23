@@ -20,3 +20,20 @@ jobs:
         run: |
           python -c "from pathlib import Path; print(Path('docs/index.html').read_text().split('<script>')[1].split('</script>')[0])" > /tmp/prism-dashboard.js
           node --check /tmp/prism-dashboard.js
+      - name: Compile synthetic container test fixture
+        run: python -m serving.fixture /tmp/prism-fixture
+      - name: Build serving container
+        run: docker build -t prism-ci .
+      - name: Container integration smoke test
+        run: |
+          docker run -d --name prism-ci -p 127.0.0.1:8766:8000 -v /tmp/prism-fixture:/artifacts:ro prism-ci
+          trap 'docker logs prism-ci; docker rm -f prism-ci' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8766/health && break; sleep 1; done
+          python - <<'PY'
+          import httpx
+          r=httpx.get('http://127.0.0.1:8766/v1/recommend/1')
+          r.raise_for_status()
+          assert r.json()['model_version']=='reference-v1'
+          assert len(r.json()['recommendations'])==10
+          assert httpx.get('http://127.0.0.1:8766/v1/recommend/999').json()['model_version']=='popularity-v1'
+          PY

@@ -34,6 +34,9 @@ jobs:
       - run: python verify_results.py docs/phase6.json /tmp/phase6.json
       - run: python phase7.py --output /tmp/phase7.json
       - run: python verify_results.py docs/phase7.json /tmp/phase7.json
+      - run: python -m serving.build --out /tmp/prism-serving
+      - run: python -m serving.loadtest --artifacts /tmp/prism-serving --output /tmp/phase8.json
+      - run: python verify_phase8.py docs/phase8.json /tmp/phase8.json
       - uses: actions/upload-artifact@v4
         with:
           name: prism-benchmark
@@ -45,6 +48,7 @@ jobs:
             /tmp/phase5.json
             /tmp/phase6.json
             /tmp/phase7.json
+            /tmp/phase8.json
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/dashboard_smoke.py

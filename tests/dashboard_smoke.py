@@ -21,6 +21,12 @@ try:
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
             page.locator("#p5tiers tr").first.wait_for()
+            page.locator("#p8rows tr").first.wait_for()
+            assert page.locator("#p8rows tr").count()==3
+            assert page.locator("#p8chart rect").count()==9
+            page.locator("#p8metric").select_option("throughput")
+            assert page.locator("#p8chart rect").count()==3
+            assert page.locator("#p8monitor tr").count()==2
             page.locator("#p7rows tr").first.wait_for()
             assert page.locator("#p7rows tr").count()==4
             assert page.locator("#p7ci circle").count()==4
