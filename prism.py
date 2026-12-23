@@ -10,6 +10,7 @@ import numpy as np
 
 URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
 KS = (5, 10, 20)
+EXPECTED_SHA256 = "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
 
 def load(path):
     path = Path(path)
@@ -18,11 +19,14 @@ def load(path):
         with urllib.request.urlopen(URL, timeout=90) as response:
             path.write_bytes(response.read())
     raw = path.read_bytes()
+    checksum = hashlib.sha256(raw).hexdigest()
+    if checksum != EXPECTED_SHA256:
+        raise ValueError("MovieLens archive checksum mismatch")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         rows = np.loadtxt(io.BytesIO(z.read("ml-100k/u.data")), dtype=np.int64)
     if rows.shape != (100000, 4) or len(np.unique(rows[:, :2], axis=0)) != len(rows):
         raise ValueError("Unexpected MovieLens 100K data")
-    return rows, hashlib.sha256(raw).hexdigest()
+    return rows, checksum
 
 def split(rows):
     cutoff = int(np.sort(rows[:, 3])[int(len(rows) * .8)])
