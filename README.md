@@ -2,6 +2,40 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 7: counterfactual policy evaluation and experimentation
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 7 artifact](docs/phase7.json)
+
+**All action logs, propensities, binary rewards and A/B outcomes in this phase are synthetic.** MovieLens provides 751 training-known user contexts and the two Phase 6 validation-eligible frozen slates (reference and tail discovery). The previously defined Phase 6 drift response function supplies the synthetic oracle; no final ratings are used. The fixed target policy selects tail discovery with probability 0.75 for users at or below the median training head affinity and 0.25 otherwise. These probabilities are illustrative and not tuned. The healthy logging policy chooses tail with probability 0.35/0.20 in the respective groups; weak logging uses 0.03/0.01. A third regime never logs tail discovery, so the target value is **not identified**. Every impression samples a training context with replacement. The independent experimental unit is a simulated arrival, not a distinct real customer.
+
+For 120 seeded replications of 4,000 impressions per supported regime (960,000 logged decisions total), estimate the fixed target value using the behavior propensity μ and target probability π. With w = π(a|x)/μ(a|x), IPS is mean(w*r); SNIPS is sum(w*r)/sum(w); doubly robust is mean(sum_a π(a|x)*q(x,a) + w*(r-q(x,a))). The direct model uses only the first term. Nuisance predictions q are action-specific ridge linear probability models (regularization 1, clipped to [0,1]) fitted on the opposite half of the logged data; prediction uses only observed rewards from the fit fold. The oracle is used only to calculate known target truth, bias, RMSE and coverage. Exact logging propensities are supplied by the simulator. No outcome is imputed as a true observed reward.
+
+| Estimator | Healthy RMSE (pp) | Weak RMSE (pp) | Healthy CI coverage | Weak CI coverage |
+|---|---:|---:|---:|---:|
+| Direct model | 0.903 | 2.598 | 12.50% | 1.67% |
+| IPS | 0.960 | 3.011 | 93.33% | 95.83% |
+| SNIPS | 0.904 | **2.584** | 94.17% | 95.83% |
+| Doubly robust | 0.905 | 2.677 | 94.17% | 95.83% |
+
+Known synthetic target value: 26.447%. Healthy mean effective sample size (ESS = sum(w)^2/sum(w^2)) is 2,934.9 of 4,000 (73.37%); weak overlap reduces ESS to 311.5 (7.79%) and raises the maximum observed weight from 2.14 to 25. The healthy DR mean is 26.426%, bias −0.021 pp. Nominal 95% intervals use normal influence-score standard errors (SNIPS ratio delta method, DR cross-fitted score). The naive direct-model plug-in interval deliberately ignores nuisance-fitting uncertainty and has unacceptable coverage; do not use it for policy decisions. The observed Monte Carlo coverage is specific to these seeds and simulator, not a guarantee. Zero support is rejected explicitly; even DR cannot repair non-identification without additional assumptions.
+
+### Randomized A/B and power (synthetic)
+
+An independent equal-allocation simulation draws 4,000 arrivals per arm from the same training-context population; control serves the reference slate and treatment samples the fixed target. Under the hypothetical drift environment, the expected absolute effect is +5.46 pp. Observed control reward 20.225%, treatment 26.900%, difference +6.675 pp (unpooled normal 95% CI +4.821 to +8.529 pp; pooled two-sided z-test p=2.01e-12). At α=0.05, the approximate sample required per arm for the known hypothetical effect is 953 at 80% power and 1,275 at 90% power. A 2,000-replication binomial simulation at each sample size estimates power and null rejection; at 1,000 per arm, power is 83.4% and null rejection 4.55%. This is a design example, not a business forecast; a real experiment must specify its minimum detectable effect and randomization unit upfront, account for clustering/attrition and avoid repeated peeking.
+
+### Monitoring and proposed production architecture
+
+Eight 4,000-impression synthetic windows show preference/context mix drift starting at window 5 and weak overlap starting at window 7. Example alerts flag a >10 pp change in low-head-affinity share versus window 1, >5 pp logged reward drop, ESS fraction <20%, and cold slots <10%. Window 7 flags all except cold exposure (10% maintained). Thresholds are illustrative, not calibrated service objectives. A DR estimate under poor overlap has wider uncertainty and must not authorize promotion. The Phase 5 held-out relevance guardrail remains unsatisfied.
+
+Proposed serving loop (design only, not a deployed backend):
+
+1. Candidate retrieval → frozen ranker → eligibility gate → randomized slate policy.
+2. Log impression ID, pseudonymous user/context version, policy and model versions, selected slate ID, precise action propensity, eligibility set, timestamp, and exposure counts; join delayed rewards with a fixed outcome horizon and deduplicate.
+3. Validate log completeness, propensity support/calibration and assignment balance before OPE; use user-cluster uncertainty for recurrent users and time-separated outcome-model validation.
+4. Shadow-test candidates, compare off-policy estimates with uncertainty and historical ranking/exposure guardrails, then run preregistered A/B with rollback rules. Monitor drift, data quality, guardrails and outcome delays. Never silently promote on synthetic gains.
+
+Reproduce: `OPENBLAS_NUM_THREADS=2 python phase7.py`. The artifact preserves measured historical phases separately from simulated results, including per-regime truth, estimator bias/RMSE/coverage, first-run intervals, power curve and monitoring windows.
+
 ## Phase 6: adaptive recommendation intelligence (simulation)
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 6 artifact](docs/phase6.json)

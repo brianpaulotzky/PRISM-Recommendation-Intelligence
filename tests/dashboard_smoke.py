@@ -21,6 +21,15 @@ try:
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
             page.locator("#p5tiers tr").first.wait_for()
+            page.locator("#p7rows tr").first.wait_for()
+            assert page.locator("#p7rows tr").count()==4
+            assert page.locator("#p7ci circle").count()==4
+            page.locator("#p7regime").select_option("No support")
+            assert "NOT IDENTIFIABLE" in page.locator("#p7finding").inner_text()
+            page.locator("#p7regime").select_option("Weak overlap")
+            assert page.locator("#p7rows tr").count()==4
+            assert page.locator("#p7monitor tr").count()==8
+            assert page.locator("#p7power polyline").count()==2
             page.locator("#p6rows tr").first.wait_for()
             assert page.locator("#p6rows tr").count()==6
             assert page.locator("#p6curve polyline").count()==6

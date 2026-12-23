@@ -1,0 +1,452 @@
+{
+  "dataset": "MovieLens 100K pre-cutoff features; all rewards and action logs synthetic",
+  "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "cutoff": 889237269,
+  "simulated": true,
+  "context_users": 751,
+  "log_size": 4000,
+  "seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819
+  ],
+  "head_threshold": 0.7777777910232544,
+  "actions": [
+    "Reference",
+    "Tail discovery"
+  ],
+  "scenarios": {
+    "Healthy overlap": {
+      "supported": true,
+      "truth": 0.26447161912704886,
+      "replications": 120,
+      "estimators": {
+        "Direct model": {
+          "mean": 0.26334335026069133,
+          "bias": -0.0011282688663575512,
+          "rmse": 0.009029005664739357,
+          "coverage": 0.125,
+          "mean_width": 0.0026448495681439033,
+          "first_run": {
+            "estimate": 0.2569002718650521,
+            "low": 0.2556603192362126,
+            "high": 0.2581402244938916
+          }
+        },
+        "IPS": {
+          "mean": 0.26339916723901097,
+          "bias": -0.00107245188803788,
+          "rmse": 0.009603952394207626,
+          "coverage": 0.9333333333333333,
+          "mean_width": 0.035185398079983915,
+          "first_run": {
+            "estimate": 0.2579867788461538,
+            "low": 0.24059566568853247,
+            "high": 0.2753778920037751
+          }
+        },
+        "SNIPS": {
+          "mean": 0.26405381617049556,
+          "bias": -0.0004178029565532852,
+          "rmse": 0.00904130260819019,
+          "coverage": 0.9416666666666667,
+          "mean_width": 0.0328361016854364,
+          "first_run": {
+            "estimate": 0.2592413663997212,
+            "low": 0.24293163783303515,
+            "high": 0.27555109496640723
+          }
+        },
+        "Doubly robust": {
+          "mean": 0.26426203967540324,
+          "bias": -0.00020957945164563871,
+          "rmse": 0.009046951382471127,
+          "coverage": 0.9416666666666667,
+          "mean_width": 0.032611504613514676,
+          "first_run": {
+            "estimate": 0.2601773826483969,
+            "low": 0.24396837801086121,
+            "high": 0.27638638728593257
+          }
+        }
+      },
+      "mean_ess": 2934.860451015187,
+      "ess_fraction": 0.7337151127537967,
+      "max_observed_weight": 2.142857142857143,
+      "min_propensity": 0.2
+    },
+    "Weak overlap": {
+      "supported": true,
+      "truth": 0.26447161912704886,
+      "replications": 120,
+      "estimators": {
+        "Direct model": {
+          "mean": 0.26218642601118897,
+          "bias": -0.002285193115859894,
+          "rmse": 0.025983802776382126,
+          "coverage": 0.016666666666666666,
+          "mean_width": 0.0032695201500371777,
+          "first_run": {
+            "estimate": 0.2518637512070946,
+            "low": 0.2503812291067436,
+            "high": 0.2533462733074456
+          }
+        },
+        "IPS": {
+          "mean": 0.26622126548995106,
+          "bias": 0.0017496463629021871,
+          "rmse": 0.03010589642947886,
+          "coverage": 0.9583333333333334,
+          "mean_width": 0.12324654489208725,
+          "first_run": {
+            "estimate": 0.23751952514839111,
+            "low": 0.18128199847565216,
+            "high": 0.2937570518211301
+          }
+        },
+        "SNIPS": {
+          "mean": 0.2654848953438157,
+          "bias": 0.0010132762167668506,
+          "rmse": 0.02584286430332736,
+          "coverage": 0.9583333333333334,
+          "mean_width": 0.1030708578041484,
+          "first_run": {
+            "estimate": 0.2548947297840955,
+            "low": 0.2037698791337576,
+            "high": 0.3060195804344334
+          }
+        },
+        "Doubly robust": {
+          "mean": 0.2660237809354877,
+          "bias": 0.0015521618084387953,
+          "rmse": 0.02677371406819918,
+          "coverage": 0.9583333333333334,
+          "mean_width": 0.10554941957872091,
+          "first_run": {
+            "estimate": 0.2566811811095595,
+            "low": 0.20629613562263777,
+            "high": 0.30706622659648125
+          }
+        }
+      },
+      "mean_ess": 311.51717237193117,
+      "ess_fraction": 0.07787929309298279,
+      "max_observed_weight": 25.0,
+      "min_propensity": 0.01
+    },
+    "No support": {
+      "supported": false,
+      "reason": "Positive target probability for a zero-propensity action"
+    }
+  },
+  "ab": {
+    "truth_control": 0.20989314323287803,
+    "truth_treatment": 0.26447161912704886,
+    "truth_difference": 0.054578475894170836,
+    "experiment": {
+      "control_rate": 0.20225,
+      "treatment_rate": 0.269,
+      "difference": 0.06675,
+      "low": 0.04820828652486381,
+      "high": 0.0852917134751362,
+      "p_value": 2.0069552147128663e-12,
+      "n_per_arm": 4000
+    },
+    "required_n_80": 953,
+    "required_n_90": 1275,
+    "power_curve": [
+      {
+        "n_per_arm": 250,
+        "power": 0.2765,
+        "null_rejection": 0.053
+      },
+      {
+        "n_per_arm": 500,
+        "power": 0.521,
+        "null_rejection": 0.0485
+      },
+      {
+        "n_per_arm": 1000,
+        "power": 0.834,
+        "null_rejection": 0.0455
+      },
+      {
+        "n_per_arm": 2000,
+        "power": 0.9825,
+        "null_rejection": 0.054
+      },
+      {
+        "n_per_arm": 4000,
+        "power": 1.0,
+        "null_rejection": 0.0565
+      },
+      {
+        "n_per_arm": 8000,
+        "power": 1.0,
+        "null_rejection": 0.0455
+      }
+    ],
+    "replications_per_power_point": 2000,
+    "alpha": 0.05
+  },
+  "monitoring": [
+    {
+      "window": 1,
+      "logged_reward": 0.29975,
+      "target_dr": {
+        "estimate": 0.26947260370830883,
+        "low": 0.25412417076329186,
+        "high": 0.2848210366533258
+      },
+      "ess_fraction": 0.7356854346839292,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.5015,
+      "context_shift": 0.0,
+      "tail_slots": 0.03129999999999988,
+      "cold_slots": 0.10000000000000561,
+      "alerts": []
+    },
+    {
+      "window": 2,
+      "logged_reward": 0.28675,
+      "target_dr": {
+        "estimate": 0.2584391670833426,
+        "low": 0.24324276260857916,
+        "high": 0.273635571558106
+      },
+      "ess_fraction": 0.7296672445866632,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.51825,
+      "context_shift": 0.016750000000000043,
+      "tail_slots": 0.03227499999999988,
+      "cold_slots": 0.10000000000000561,
+      "alerts": []
+    },
+    {
+      "window": 3,
+      "logged_reward": 0.27875,
+      "target_dr": {
+        "estimate": 0.2627859882667338,
+        "low": 0.24735880794650777,
+        "high": 0.2782131685869599
+      },
+      "ess_fraction": 0.7299764968940516,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.5135,
+      "context_shift": 0.01200000000000001,
+      "tail_slots": 0.032824999999999924,
+      "cold_slots": 0.10000000000000561,
+      "alerts": []
+    },
+    {
+      "window": 4,
+      "logged_reward": 0.29825,
+      "target_dr": {
+        "estimate": 0.27421605842822144,
+        "low": 0.2588850154972464,
+        "high": 0.2895471013591965
+      },
+      "ess_fraction": 0.7349569288876049,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.5,
+      "context_shift": 0.0014999999999999458,
+      "tail_slots": 0.03247499999999993,
+      "cold_slots": 0.10000000000000561,
+      "alerts": []
+    },
+    {
+      "window": 5,
+      "logged_reward": 0.2515,
+      "target_dr": {
+        "estimate": 0.2823706260316953,
+        "low": 0.2653354254414524,
+        "high": 0.29940582662193826
+      },
+      "ess_fraction": 0.668991703385283,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.6835,
+      "context_shift": 0.18200000000000005,
+      "tail_slots": 0.038324999999999915,
+      "cold_slots": 0.10000000000000561,
+      "alerts": [
+        "Context drift"
+      ]
+    },
+    {
+      "window": 6,
+      "logged_reward": 0.23375,
+      "target_dr": {
+        "estimate": 0.2672768951200912,
+        "low": 0.2504777144309371,
+        "high": 0.28407607580924527
+      },
+      "ess_fraction": 0.6744909248274623,
+      "max_weight": 2.142857142857143,
+      "low_head_share": 0.667,
+      "context_shift": 0.1655000000000001,
+      "tail_slots": 0.037249999999999894,
+      "cold_slots": 0.10000000000000561,
+      "alerts": [
+        "Context drift",
+        "Logged reward drop"
+      ]
+    },
+    {
+      "window": 7,
+      "logged_reward": 0.217,
+      "target_dr": {
+        "estimate": 0.28810241632280054,
+        "low": 0.22431813000569378,
+        "high": 0.3518867026399073
+      },
+      "ess_fraction": 0.07058380836958893,
+      "max_weight": 25.0,
+      "low_head_share": 0.66475,
+      "context_shift": 0.16325,
+      "tail_slots": 0.004725,
+      "cold_slots": 0.10000000000000561,
+      "alerts": [
+        "Low overlap ESS",
+        "Context drift",
+        "Logged reward drop"
+      ]
+    },
+    {
+      "window": 8,
+      "logged_reward": 0.20275,
+      "target_dr": {
+        "estimate": 0.24092246571860687,
+        "low": 0.1884620555840933,
+        "high": 0.29338287585312045
+      },
+      "ess_fraction": 0.06683787863898771,
+      "max_weight": 25.0,
+      "low_head_share": 0.67,
+      "context_shift": 0.1685000000000001,
+      "tail_slots": 0.002824999999999999,
+      "cold_slots": 0.10000000000000561,
+      "alerts": [
+        "Low overlap ESS",
+        "Context drift",
+        "Logged reward drop"
+      ]
+    }
+  ]
+}
