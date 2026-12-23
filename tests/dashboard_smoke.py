@@ -21,6 +21,13 @@ try:
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
             page.locator("#p5tiers tr").first.wait_for()
+            page.locator("#p6rows tr").first.wait_for()
+            assert page.locator("#p6rows tr").count()==6
+            assert page.locator("#p6curve polyline").count()==6
+            page.locator("#p6scenario").select_option("Drift")
+            page.locator("#p6regime").select_option("All arms")
+            page.locator("#p6metric").select_option("curve_reward")
+            assert page.locator("#p6arms tr").count()==4
             assert page.locator("#p5tiers tr").count()==4
             assert "guardrail missed" in page.locator("#p5finding").inner_text()
             page.locator("#p5segment").select_option("affinity")

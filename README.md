@@ -2,6 +2,40 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 6: adaptive recommendation intelligence (simulation)
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 6 artifact](docs/phase6.json)
+
+PRISM treats a complete top-10 recommendation slate as an action. Four frozen ranking actions share the trained Phase 4 pairwise weights and 10% minimum cold-item quota: reference, +0.5 normalized mid-popularity bonus, +0.5 tail bonus, and MMR 0.15. Historical ranking eligibility uses the original two earlier chronological validation windows only, requiring 95% of reference mean NDCG and 90% of reference cold recall. The final historical test remains diagnostic, never used for learning or the gate.
+
+| Action | Mean validation NDCG | Validation cold recall | Eligible | Final NDCG | Final cold recall |
+|---|---:|---:|:---:|---:|---:|
+| Reference | 0.1066 | 0.0614 | yes | 0.1574 | 0.0530 |
+| Mid discovery | 0.0399 | 0.0614 | no | 0.0516 | 0.0530 |
+| Tail discovery | 0.1019 | 0.0614 | yes | 0.1476 | 0.0530 |
+| Diverse | 0.1071 | 0.0263 | no | 0.1603 | 0.0606 |
+
+The gate excludes mid discovery for relevance and MMR for earlier cold recall, despite MMR's favorable final diagnostic. The tail policy passes the earlier gate but misses the final 5% NDCG loss budget (Phase 5 finding). **Eligibility is not a deployment approval.** Every simulated slate reserves one new-item slot, but exposure is not the same as recall.
+
+### Controlled synthetic feedback experiment
+
+**No randomized feedback exists in MovieLens.** The simulator samples 751 training-known users with replacement, using seven observed pre-cutoff context/slate features (intercept, head affinity, normalized log activity, genre affinity, long-tail share, mid share and diversity). Hypothetical Bernoulli reward probabilities are an explicitly specified, clipped linear function of those features plus arm-specific biases and context interactions. In the drift scenario these coefficients change halfway through round 2,500; in the stationary scenario they remain fixed. No parameters are fit to actual clicks, conversion, ratings in the final test or business revenue. A reference, random, epsilon-greedy (0.1), UCB1, Beta(1,1) Thompson sampling and disjoint LinUCB (regularization 1, alpha 0.45) each learn from only the selected slate's binary feedback. Settings are illustrative, not tuned.
+
+Twenty fixed seeds (100–119), 2,500 rounds each, six policies, two environments and two action sets yield 1.2 million simulated decisions, not independent customer observations. Policies share user arrivals and potential Bernoulli draws per seed, scenario and action set; the expected-regret oracle observes simulator probabilities and uses the same eligible action set as learners. Cumulative reward and expected regret are averaged across seeds. Paired 95% percentile bootstrap intervals resample the 20 seed-level reward differences (2,000 replicates); uncertainty is conditional on this synthetic environment, not a customer lift interval.
+
+| Validation-gated policy | Stationary reward | Drift reward | Drift expected regret |
+|---|---:|---:|---:|
+| Reference | **33.30%** | 27.05% | 113.60 |
+| Uniform random | 25.68% | 25.54% | 153.88 |
+| Epsilon greedy | 32.30% | 26.76% | 120.39 |
+| UCB1 | 31.73% | **28.71%** | **73.45** |
+| Thompson sampling | 32.86% | 27.24% | 110.37 |
+| LinUCB | 32.93% | 27.93% | 90.22 |
+
+Gated UCB1 improves the simulated drift reward by 1.66 percentage points (paired seed bootstrap 95% interval +1.31 to +2.01 pp) versus the fixed reference, reducing expected regret 35.3%. In the stationary environment the fixed reference wins; LinUCB is the strongest adaptive strategy by simulated mean reward there. With all four arms available, LinUCB leads the drift scenario (28.19%, regret 93.94); regret is not directly comparable across different action sets because the oracle changes. Simulated rewards do not establish real-world effectiveness. No policy is automatically promoted; the next step is randomized exposure logging, propensity-aware off-policy evaluation and controlled experimentation with a real business reward definition.
+
+Reproduce: `OPENBLAS_NUM_THREADS=2 python phase6.py`. The dashboard retains prior historical results and adds scenario/action-set controls, learning curves, paired intervals and exposure diagnostics.
+
 ## Phase 5: responsible personalization and catalog exposure
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Reproducible Phase 5 results](docs/phase5.json)
