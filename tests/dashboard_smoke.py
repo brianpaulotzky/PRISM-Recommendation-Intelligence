@@ -21,6 +21,14 @@ try:
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
             page.locator("#p5tiers tr").first.wait_for()
+            page.locator("#p9rows tr").first.wait_for()
+            assert page.locator("#p9rows tr").count()==2
+            assert page.locator("#p9drift .bar").count()==3
+            assert page.locator("#p9gates tr").count()==4
+            assert "76" in page.locator("#p9rows").inner_text()
+            page.locator("#p9window").select_option("later_diagnostic")
+            assert "87" in page.locator("#p9rows").inner_text()
+            assert "Champion restored" in page.locator("#p9rollback").inner_text()
             page.locator("#p8rows tr").first.wait_for()
             assert page.locator("#p8rows tr").count()==3
             assert page.locator("#p8chart rect").count()==9

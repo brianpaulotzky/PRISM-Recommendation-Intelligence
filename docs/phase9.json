@@ -1,0 +1,87 @@
+{
+  "dataset": "MovieLens 100K",
+  "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "scope": "retrospective offline replay; synthetic operational fault; no real traffic",
+  "cutoffs": {
+    "0.4": 880845177,
+    "0.5": 882826944,
+    "0.6": 884673954,
+    "0.7": 887039271,
+    "0.8": 889237269
+  },
+  "training_pairs": {
+    "champion": 12895,
+    "challenger": 18288
+  },
+  "thresholds": {
+    "psi": 0.2,
+    "ndcg_delta": -0.005,
+    "recall_delta": -0.005,
+    "min_users": 50,
+    "min_cold_share": 0.1,
+    "error_rate": 0.01,
+    "p95_ms": 50.0
+  },
+  "drift": {
+    "user_history": 0.04574235420093133,
+    "item_history": 0.002195303854258691,
+    "rating": 0.03125432975776397
+  },
+  "drift_alerts": [],
+  "synthetic_rating_shift_psi": 9.498859425777246,
+  "validation": {
+    "champion": {
+      "users": 76,
+      "ndcg": 0.11338428723902524,
+      "recall": 0.07858564374654746,
+      "cold_share": 0.09999999999999998
+    },
+    "challenger": {
+      "users": 76,
+      "ndcg": 0.11479748368962898,
+      "recall": 0.0850880917269636,
+      "cold_share": 0.09999999999999998
+    }
+  },
+  "later_diagnostic": {
+    "champion": {
+      "users": 87,
+      "ndcg": 0.1656735763746759,
+      "recall": 0.10480267508001574,
+      "cold_share": 0.09999999999999998
+    },
+    "challenger": {
+      "users": 87,
+      "ndcg": 0.16662918790596434,
+      "recall": 0.1082509509420847,
+      "cold_share": 0.09999999999999998
+    }
+  },
+  "gate": {
+    "minimum_users": true,
+    "ndcg": true,
+    "recall": true,
+    "cold_exposure": true
+  },
+  "decision": "challenger",
+  "shadow": {
+    "queries": 76,
+    "mean_top10_overlap": 0.9750000000000001,
+    "champion_unchanged": true
+  },
+  "releases": {
+    "champion": "384d84ea97a84934b545dc49e43f498f6dda517dc2445608c59c4454d6aa43bd",
+    "challenger": "7020088b1f9d3055805e22905d926d852a1cc26badd5faf4006a8e8257dd34fb"
+  },
+  "rollback": {
+    "injected": {
+      "error_rate": 0.05,
+      "p95_ms": 80.0
+    },
+    "deployed_release": "challenger",
+    "restored": true,
+    "api_responses_identical": true,
+    "verified_requests": 10
+  },
+  "active_release": "challenger"
+}

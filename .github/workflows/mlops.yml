@@ -1,0 +1,28 @@
+name: PRISM MLOps replay
+on:
+  push:
+    branches: [main]
+    paths: ['phase9.py', 'docs/phase9.json', 'verify_phase9.py', 'tests/test_phase9.py', 'serving/**', '.github/workflows/mlops.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Retrain, shadow, gate and test rollback on MovieLens
+        run: python phase9.py --artifacts /tmp/prism-replay --output /tmp/phase9.json
+      - run: python verify_phase9.py docs/phase9.json /tmp/phase9.json
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prism-mlops-report
+          path: /tmp/phase9.json

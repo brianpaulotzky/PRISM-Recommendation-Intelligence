@@ -2,6 +2,39 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 9: automated MLOps
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Measured replay report](docs/phase9.json) · [MLOps workflow](.github/workflows/mlops.yml)
+
+A reproducible champion–challenger replay refits the Phase 4 pairwise ranker using one additional chronological training window (60–70%); training pairs increase from 12,895 to 18,288. Both snapshots use identical training-only features and catalog at the 70% cutoff and the existing 10% cold-item quota. The promotion gate uses the next 70–80% window; 80–100% is a subsequent diagnostic, not a gate. These are retrospective windows already available in earlier phases, not a fresh independent prospective experiment. No real traffic or causal lift is measured.
+
+| Historical ranking metric | Champion | Challenger |
+|---|---:|---:|
+| Gate-window NDCG@10 (76 users) | 0.113384 | 0.114797 |
+| Gate-window Recall@10 | 0.078586 | 0.085088 |
+| Gate-window new-item slot share | 10% | 10% |
+| Later NDCG@10 (87 users) | 0.165674 | 0.166629 |
+| Later Recall@10 | 0.104803 | 0.108251 |
+
+All four local quality gates pass: at least 50 matching users, NDCG and recall no more than 0.005 absolute below champion, and at least 10% new-item share. This is a deterministic point-estimate non-inferiority guardrail, not statistical proof. Shadow ranking compares both lists on 76 matched historical queries (97.5% mean top-10 overlap), without changing the champion release pointer during comparison.
+
+Historical data drift compares the 60–70% and 70–80% rating windows using fixed pre-60% user/item activity counts; PSI uses fixed bins and 0.5 pseudocount smoothing. Measured PSI: user history **0.04574**, item history **0.00220**, rating **0.03125**; all below the exploratory 0.20 alert threshold. An explicitly synthetic all-one-star rating distribution produces PSI **9.49886**, demonstrating alert sensitivity. No actual drift alarm fired.
+
+An isolated local release directory stores checksum-validated snapshots and an atomically switched active pointer. Simulated fault inputs (5% error rate, 80 ms P95) breach the 1%/50 ms operational thresholds. The challenger is rolled back to the champion in that exercise; ten actual local FastAPI integration responses match the pre-deployment champion exactly. The separate quality-only run ends with challenger selected. This does not modify the Phase 8 registry or a live service. Snapshot files remain local; GitHub archives only aggregate reports.
+
+### Reproduce the release replay
+
+```bash
+pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=2 python phase9.py --artifacts artifacts/mlops-run --output /tmp/phase9.json
+python verify_phase9.py docs/phase9.json /tmp/phase9.json
+python -m unittest discover -s tests -v
+# Start a local API from the validated replay decision (restart required after a pointer change).
+PRISM_ARTIFACT_DIR="$(python -c 'from phase9 import active_path; print(active_path("artifacts/mlops-run"))')" uvicorn serving.api:app --host 127.0.0.1 --port 8000
+```
+
+Use a new empty release directory for each replay. The push-triggered and manually dispatchable MLOps workflow downloads the checksum-verified original MovieLens dataset, refits the models, verifies metrics and gates against the archived report, runs tests and uploads aggregate results. No scheduled jobs or automatic live deployment are enabled. Production requires dedicated data ingestion, persistent monitoring, authenticated routing/restart orchestration, signed artifacts, and a prospective validation dataset; the local pointer is single-writer and does not hot-swap a running backend.
+
 ## Phase 8: production ML engineering
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Measured serving benchmark](docs/phase8.json)
