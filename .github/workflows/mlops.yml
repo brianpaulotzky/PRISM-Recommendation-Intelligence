@@ -18,6 +18,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: Download and verify MovieLens
+        run: |
+          mkdir -p data
+          curl --fail --location --retry 3 --max-time 120 https://files.grouplens.org/datasets/movielens/ml-100k.zip -o data/ml-100k.zip
+          echo "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229  data/ml-100k.zip" | sha256sum --check
       - name: Retrain, shadow, gate and test rollback on MovieLens
         run: python phase9.py --artifacts /tmp/prism-replay --output /tmp/phase9.json
       - run: python verify_phase9.py docs/phase9.json /tmp/phase9.json
