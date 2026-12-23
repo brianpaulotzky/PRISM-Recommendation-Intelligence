@@ -1,0 +1,35 @@
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=root/"docs"))
+Thread(target=server.serve_forever,daemon=True).start()
+try:
+    with sync_playwright() as p:
+        opts={"headless":True,"args":["--no-sandbox"]}
+        if os.environ.get("CHROMIUM_PATH"): opts["executable_path"]=os.environ["CHROMIUM_PATH"]
+        browser=p.chromium.launch(**opts)
+        errors=[]
+        for viewport in [{"width":1280,"height":900},{"width":390,"height":844}]:
+            page=browser.new_page(viewport=viewport)
+            page.on("pageerror",lambda err: errors.append(str(err)))
+            page.goto(f"http://127.0.0.1:{server.server_port}/")
+            page.get_by_text("Measured offline benchmark",exact=False).wait_for()
+            assert page.locator("#scatter circle").count()==350
+            assert page.locator("#rows tr").count()==2
+            assert "0.1596" in page.locator("#finding").inner_text()
+            page.locator("#metric").select_option("coverage")
+            assert "Item cosine CF" in page.locator("#finding").inner_text()
+            page.locator("#k").select_option("20")
+            assert "0.1132" in page.locator("#finding").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.close()
+        assert not errors,errors
+        browser.close()
+finally:
+    server.shutdown()
+print("Dashboard passed desktop and mobile interaction smoke tests.")

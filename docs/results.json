@@ -1,0 +1,1478 @@
+{
+  "dataset": "MovieLens 100K",
+  "source": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+  "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "rows": 100000,
+  "train_rows": 79999,
+  "test_rows": 20001,
+  "cutoff": 889237269,
+  "train_users": 751,
+  "train_items": 1616,
+  "evaluated_users": 95,
+  "eligible_positives": 1571,
+  "test_positives": 11303,
+  "excluded_cold_user_positives": 9691,
+  "excluded_cold_item_positives": 41,
+  "models": {
+    "Popularity": {
+      "5": {
+        "precision": 0.14526315789473682,
+        "recall": 0.061516832497524224,
+        "ndcg": 0.15896852050452154,
+        "mrr": 0.2219298245614035,
+        "hit_rate": 0.35789473684210527,
+        "map": 0.11570760233918129,
+        "coverage": 0.0297029702970297
+      },
+      "10": {
+        "precision": 0.12736842105263155,
+        "recall": 0.10781791415020847,
+        "ndcg": 0.15958478855174682,
+        "mrr": 0.24073099415204677,
+        "hit_rate": 0.49473684210526314,
+        "map": 0.09847121275410749,
+        "coverage": 0.04579207920792079
+      },
+      "20": {
+        "precision": 0.10842105263157893,
+        "recall": 0.16837211177435293,
+        "ndcg": 0.16665047422770995,
+        "mrr": 0.24835325339480463,
+        "hit_rate": 0.6105263157894737,
+        "map": 0.09040118724192783,
+        "coverage": 0.07487623762376237
+      }
+    },
+    "Item cosine CF": {
+      "5": {
+        "precision": 0.15157894736842106,
+        "recall": 0.03950288630579223,
+        "ndcg": 0.16010003601993708,
+        "mrr": 0.25333333333333335,
+        "hit_rate": 0.3368421052631579,
+        "map": 0.11826315789473683,
+        "coverage": 0.04764851485148515
+      },
+      "10": {
+        "precision": 0.1326315789473684,
+        "recall": 0.06716147856541932,
+        "ndcg": 0.15004683522751255,
+        "mrr": 0.2602464494569758,
+        "hit_rate": 0.3894736842105263,
+        "map": 0.09788443330548592,
+        "coverage": 0.07425742574257425
+      },
+      "20": {
+        "precision": 0.11210526315789476,
+        "recall": 0.10558139082085422,
+        "ndcg": 0.14533361982891518,
+        "mrr": 0.265140862523134,
+        "hit_rate": 0.4631578947368421,
+        "map": 0.08373318101702835,
+        "coverage": 0.11324257425742575
+      }
+    }
+  },
+  "sample": [
+    {
+      "user_history": 93,
+      "item_popularity": 194
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 216,
+      "item_popularity": 82
+    },
+    {
+      "user_history": 185,
+      "item_popularity": 48
+    },
+    {
+      "user_history": 61,
+      "item_popularity": 62
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 248
+    },
+    {
+      "user_history": 36,
+      "item_popularity": 21
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 137
+    },
+    {
+      "user_history": 93,
+      "item_popularity": 52
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 93
+    },
+    {
+      "user_history": 608,
+      "item_popularity": 10
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 54
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 140
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 143
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 106
+    },
+    {
+      "user_history": 102,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 102
+    },
+    {
+      "user_history": 139,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 118,
+      "item_popularity": 99
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 203
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 48
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 179
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 13
+    },
+    {
+      "user_history": 61,
+      "item_popularity": 248
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 195
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 38
+    },
+    {
+      "user_history": 131,
+      "item_popularity": 86
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 68
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 206
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 213
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 125
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 43
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 67
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 67
+    },
+    {
+      "user_history": 355,
+      "item_popularity": 139
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 209
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 58
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 140
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 39
+    },
+    {
+      "user_history": 140,
+      "item_popularity": 183
+    },
+    {
+      "user_history": 270,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 23
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 61
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 88
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 9
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 473
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 150
+    },
+    {
+      "user_history": 93,
+      "item_popularity": 37
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 85
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 240
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 44
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 137
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 165
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 332
+    },
+    {
+      "user_history": 112,
+      "item_popularity": 209
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 50
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 166
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 8
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 19
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 6
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 16
+    },
+    {
+      "user_history": 252,
+      "item_popularity": 203
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 171
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 24
+    },
+    {
+      "user_history": 268,
+      "item_popularity": 21
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 13
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 2
+    },
+    {
+      "user_history": 208,
+      "item_popularity": 206
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 27
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 122
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 299
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 93
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 78
+    },
+    {
+      "user_history": 608,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 140
+    },
+    {
+      "user_history": 252,
+      "item_popularity": 41
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 71
+    },
+    {
+      "user_history": 48,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 290,
+      "item_popularity": 171
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 85
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 23
+    },
+    {
+      "user_history": 313,
+      "item_popularity": 67
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 162
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 144
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 130
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 275
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 40
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 35
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 97
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 171
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 130
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 93
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 69
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 14
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 1
+    },
+    {
+      "user_history": 61,
+      "item_popularity": 51
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 144
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 187
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 130
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 132
+    },
+    {
+      "user_history": 355,
+      "item_popularity": 188
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 211
+    },
+    {
+      "user_history": 56,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 147
+    },
+    {
+      "user_history": 208,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 171
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 80
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 230
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 42
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 145
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 14
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 17
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 130
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 12
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 139
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 96
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 268
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 171
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 139
+    },
+    {
+      "user_history": 61,
+      "item_popularity": 118
+    },
+    {
+      "user_history": 217,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 21,
+      "item_popularity": 18
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 91
+    },
+    {
+      "user_history": 65,
+      "item_popularity": 84
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 115
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 3
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 328
+    },
+    {
+      "user_history": 41,
+      "item_popularity": 169
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 89
+    },
+    {
+      "user_history": 207,
+      "item_popularity": 22
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 106
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 137
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 126,
+      "item_popularity": 255
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 199
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 213
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 255
+    },
+    {
+      "user_history": 41,
+      "item_popularity": 38
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 118
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 6
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 99
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 383
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 181
+    },
+    {
+      "user_history": 151,
+      "item_popularity": 98
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 187
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 22
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 173
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 228
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 92
+    },
+    {
+      "user_history": 126,
+      "item_popularity": 141
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 147
+    },
+    {
+      "user_history": 121,
+      "item_popularity": 98
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 102
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 63
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 26
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 1
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 7
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 26
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 162
+    },
+    {
+      "user_history": 151,
+      "item_popularity": 156
+    },
+    {
+      "user_history": 208,
+      "item_popularity": 9
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 228
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 48
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 35
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 240
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 8
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 18
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 24
+    },
+    {
+      "user_history": 270,
+      "item_popularity": 99
+    },
+    {
+      "user_history": 371,
+      "item_popularity": 99
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 16
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 155
+    },
+    {
+      "user_history": 126,
+      "item_popularity": 34
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 371,
+      "item_popularity": 21
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 16
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 94
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 266
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 6
+    },
+    {
+      "user_history": 354,
+      "item_popularity": 1
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 175
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 45
+    },
+    {
+      "user_history": 36,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 81
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 77
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 250
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 251
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 133
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 104
+    },
+    {
+      "user_history": 112,
+      "item_popularity": 232
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 230
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 113
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 80
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 5
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 86
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 29
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 57
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 98
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 84
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 26
+    },
+    {
+      "user_history": 268,
+      "item_popularity": 24
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 111
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 16
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 203
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 212
+    },
+    {
+      "user_history": 112,
+      "item_popularity": 148
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 34
+    },
+    {
+      "user_history": 67,
+      "item_popularity": 313
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 146
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 88
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 140,
+      "item_popularity": 63
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 394
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 64
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 144
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 134
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 88
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 13
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 180
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 60
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 45
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 134
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 100
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 56
+    },
+    {
+      "user_history": 239,
+      "item_popularity": 9
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 13
+    },
+    {
+      "user_history": 76,
+      "item_popularity": 94
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 45
+    },
+    {
+      "user_history": 151,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 164
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 89
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 105
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 48
+    },
+    {
+      "user_history": 131,
+      "item_popularity": 172
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 255
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 67
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 366
+    },
+    {
+      "user_history": 504,
+      "item_popularity": 82
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 63
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 23
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 31
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 147
+    },
+    {
+      "user_history": 121,
+      "item_popularity": 61
+    },
+    {
+      "user_history": 355,
+      "item_popularity": 71
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 417
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 90,
+      "item_popularity": 319
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 72
+    },
+    {
+      "user_history": 313,
+      "item_popularity": 73
+    },
+    {
+      "user_history": 165,
+      "item_popularity": 139
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 82
+    },
+    {
+      "user_history": 61,
+      "item_popularity": 423
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 31,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 215
+    },
+    {
+      "user_history": 371,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 17
+    },
+    {
+      "user_history": 121,
+      "item_popularity": 209
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 4
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 78
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 181
+    },
+    {
+      "user_history": 31,
+      "item_popularity": 28
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 37
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 182
+    },
+    {
+      "user_history": 192,
+      "item_popularity": 15
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 78
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 18
+    },
+    {
+      "user_history": 216,
+      "item_popularity": 201
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 165,
+      "item_popularity": 12
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 36
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 155
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 47
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 41
+    },
+    {
+      "user_history": 41,
+      "item_popularity": 121
+    },
+    {
+      "user_history": 504,
+      "item_popularity": 25
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 310
+    },
+    {
+      "user_history": 208,
+      "item_popularity": 80
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 270
+    },
+    {
+      "user_history": 249,
+      "item_popularity": 181
+    },
+    {
+      "user_history": 67,
+      "item_popularity": 30
+    },
+    {
+      "user_history": 102,
+      "item_popularity": 100
+    },
+    {
+      "user_history": 252,
+      "item_popularity": 85
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 86
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 95
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 59
+    },
+    {
+      "user_history": 108,
+      "item_popularity": 121
+    },
+    {
+      "user_history": 126,
+      "item_popularity": 49
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 236
+    },
+    {
+      "user_history": 208,
+      "item_popularity": 140
+    },
+    {
+      "user_history": 112,
+      "item_popularity": 112
+    },
+    {
+      "user_history": 176,
+      "item_popularity": 215
+    },
+    {
+      "user_history": 93,
+      "item_popularity": 32
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 194
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 374
+    },
+    {
+      "user_history": 280,
+      "item_popularity": 209
+    },
+    {
+      "user_history": 44,
+      "item_popularity": 18
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 23
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 31
+    },
+    {
+      "user_history": 80,
+      "item_popularity": 6
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 21
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 383
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 95
+    },
+    {
+      "user_history": 179,
+      "item_popularity": 8
+    },
+    {
+      "user_history": 270,
+      "item_popularity": 44
+    },
+    {
+      "user_history": 83,
+      "item_popularity": 73
+    },
+    {
+      "user_history": 39,
+      "item_popularity": 173
+    },
+    {
+      "user_history": 118,
+      "item_popularity": 98
+    },
+    {
+      "user_history": 160,
+      "item_popularity": 172
+    },
+    {
+      "user_history": 601,
+      "item_popularity": 23
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 140
+    },
+    {
+      "user_history": 37,
+      "item_popularity": 6
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 374
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 34
+    },
+    {
+      "user_history": 279,
+      "item_popularity": 18
+    },
+    {
+      "user_history": 353,
+      "item_popularity": 39
+    },
+    {
+      "user_history": 105,
+      "item_popularity": 165
+    },
+    {
+      "user_history": 131,
+      "item_popularity": 82
+    },
+    {
+      "user_history": 8,
+      "item_popularity": 374
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 125
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 75
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 91
+    },
+    {
+      "user_history": 252,
+      "item_popularity": 41
+    },
+    {
+      "user_history": 89,
+      "item_popularity": 27
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 65
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 252
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 102
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 124
+    },
+    {
+      "user_history": 168,
+      "item_popularity": 155
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 10
+    },
+    {
+      "user_history": 13,
+      "item_popularity": 118
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 67
+    },
+    {
+      "user_history": 1,
+      "item_popularity": 321
+    },
+    {
+      "user_history": 504,
+      "item_popularity": 86
+    },
+    {
+      "user_history": 82,
+      "item_popularity": 99
+    },
+    {
+      "user_history": 214,
+      "item_popularity": 41
+    },
+    {
+      "user_history": 25,
+      "item_popularity": 56
+    }
+  ]
+}
