@@ -2,6 +2,31 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 5: responsible personalization and catalog exposure
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Reproducible Phase 5 results](docs/phase5.json)
+
+The Phase 4 pairwise ranker and 10% cold-item quota remain frozen. Training-only positive interaction counts partition the warm catalog into bottom 50% (tail), middle 30%, and top 20% (head); cold items are separate. Ties are deterministic. A normalized-score tail bonus is selected from six settings using the earlier 60–70% and 70–80% chronological validation windows, requiring at least 95% of the baseline mean NDCG and 90% of baseline cold recall. The selected boost of 0.50 has validation mean NDCG 0.1019 (floor 0.1012) and cold recall 0.0614. The final 80–100% test is not used for selection.
+
+| Held-out metric @10 | Frozen Phase 4 policy | Phase 5 candidate |
+|---|---:|---:|
+| NDCG | 0.1574 | 0.1476 |
+| Recall | 0.0890 | 0.0758 |
+| Cold recall | 0.0530 | 0.0530 |
+| Long-tail slot share | 0.10% | 14.90% |
+| Catalog coverage | 7.91% | 9.27% |
+| Mean novelty (bits) | 8.6621 | 9.3043 |
+| Genre diversity | 0.6321 | 0.5897 |
+| Exposure Gini | 0.9670 | 0.9623 |
+
+**Release decision:** retain Phase 4 as the reference policy; do not automatically promote Phase 5. The candidate's 6.2% relative held-out NDCG decline exceeds the intended 5% budget, despite passing earlier validation. The test contains 98 users and 1,612 relevant events, with 41 cold positives across 22 users.
+
+A paired, seeded 2,000-resample user bootstrap gives a 95% percentile interval of [-0.01974, -0.00064] for the NDCG difference (candidate minus baseline), and [+11.22, +18.37] percentage points for tail slot share. Cold recall difference is zero in this cohort; the small cold cohort limits generalizability. These intervals condition on fitted policies and do not include training or model-selection uncertainty.
+
+The rank-discounted exposure audit finds that head items receive 82.35% of exposure while comprising 19.26% of the catalog; middle items constitute 28.78% of the catalog and 27.73% of held-out positive targets but receive no recommendation slots at K=10. The tail boost is therefore not a complete solution. The dashboard reports user-level activity and historical head-affinity segments with bootstrap intervals and sample sizes. These are behavioral, not protected-class segments; this is neither demographic fairness certification nor causal evidence of engagement or revenue impact. Historical ratings are not randomized exposure logs.
+
+Reproduce: `OPENBLAS_NUM_THREADS=2 python phase5.py`. The JSON records validation candidates, held-out policy metrics, exposure tiers, segment estimates and paired intervals. Next: evaluate graded exposure allocation and additional chronological windows before considering real-user experimentation.
+
 ## Phase 4: pairwise learning-to-rank, sequential preferences and re-ranking
 
 [Dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 4 benchmark artifact](docs/phase4.json)

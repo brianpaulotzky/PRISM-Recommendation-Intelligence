@@ -20,6 +20,13 @@ try:
             page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
+            page.locator("#p5tiers tr").first.wait_for()
+            assert page.locator("#p5tiers tr").count()==4
+            assert "guardrail missed" in page.locator("#p5finding").inner_text()
+            page.locator("#p5segment").select_option("affinity")
+            assert page.locator("#p5groups tr").count()==3
+            page.locator("#p5model").select_option("Popularity")
+            assert page.locator("#p5ci circle").count()==3
             page.locator("#p4bars .bar").first.wait_for()
             assert page.locator("#p4trade circle").count()==15
             assert "Quota 10%" in page.locator("#p4selection").inner_text()
