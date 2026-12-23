@@ -55,3 +55,7 @@ Historical explicit ratings are not causal evidence of exposure or business valu
 [MovieLens 100K](https://grouplens.org/datasets/movielens/100k/), GroupLens Research, University of Minnesota. Research-use dataset; obtain permission for redistribution or commercial use. The raw dataset is not included.
 
 Harper, F. M., & Konstan, J. A. (2015). The MovieLens Datasets: History and Context. ACM TiiS 5(4), Article 19. https://doi.org/10.1145/2827872. No endorsement by GroupLens or the university is implied.
+
+## Verification status
+
+Normal CI checks model unit behavior, committed result integrity, and dashboard JS syntax. The separate **PRISM full benchmark and browser validation** workflow is manually dispatched and requires access to the official data source and Playwright browser downloads. Local full-data runs produced identical JSON; the first two hosted reruns encountered TLS certificate verification failures downloading GroupLens data. Browser smoke validation has not yet completed. Do not interpret normal CI as a successful fresh dataset or browser rerun.
