@@ -2,9 +2,50 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 2: matrix factorization and cold-start evaluation
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 2 benchmark artifact](docs/phase2.json)
+
+The Phase 1 global final test cutoff is unchanged. A separate earlier training window of 60,000 ratings and validation window of 19,999 ratings select SVD rank (16 vs 32), implicit ALS rank (16 vs 32) and genre/CF hybrid weight (0.25, 0.50, 0.75) by warm NDCG@10. Selected ranks are 16 for both models and CF weight 0.75. Models are refitted on all 79,999 pre-test ratings.
+
+| Warm model @10 | NDCG | Recall | Coverage | Genre diversity | Novelty (bits) |
+|---|---:|---:|---:|---:|---:|
+| Popularity | 0.1596 | 0.1078 | 0.0458 | 0.705 | 7.665 |
+| Item cosine CF | 0.1500 | 0.0672 | 0.0743 | 0.724 | 7.904 |
+| Genre content | 0.0557 | 0.0295 | 0.1244 | 0.119 | 10.921 |
+| SVD-16 | **0.1727** | 0.1043 | 0.1640 | 0.705 | 8.475 |
+| ALS-16 | 0.1686 | **0.1113** | **0.2450** | 0.696 | 9.076 |
+| Hybrid-0.75 | 0.1499 | 0.0691 | 0.0786 | 0.595 | 8.016 |
+
+SVD improves NDCG by 8.2% over popularity. ALS improves coverage by 5.35× and marginally improves recall. Genre-only retrieval improves novelty but is weak on relevance and within-list genre diversity. The tuned hybrid does not outperform the simpler collaborative baseline on NDCG.
+
+### New-user onboarding
+
+A separate zero-history population includes 192 previously unseen users and 9,637 eligible positives; the only valid non-personalized strategy is popularity. With chronologically prior onboarding ratings (first five or more if tied; average 5.67), the same 192 users have 9,007 later eligible positives. Within that onboarding cohort, all models use the same observed-history mask, candidate catalog and relevant future events.
+
+| Onboarding model @10 | NDCG | Recall | Coverage |
+|---|---:|---:|---:|
+| Popularity | 0.3138 | 0.0775 | 0.0080 |
+| Item cosine CF | **0.3416** | **0.1129** | 0.0761 |
+| Genre content | 0.1416 | 0.0290 | 0.1949 |
+| SVD-16 | 0.2935 | 0.1120 | 0.0959 |
+| ALS-16 | 0.2282 | 0.0903 | 0.1120 |
+| Hybrid-0.75 | 0.3260 | 0.1039 | 0.0903 |
+
+Item CF improves NDCG about 8.9% and recall 45.7% versus the same-cohort popularity baseline. Zero-history and onboarding metrics are not directly comparable because target sets differ. Cold movies are excluded. Onboarding assumes a user supplies early ratings, rather than asserting all users will do so.
+
+SVD uses randomized low-rank decomposition of the binary positive interaction matrix. ALS uses confidence-weighted implicit least squares (alpha=20, regularization=0.1, eight alternating epochs). Both support fold-in from early user feedback. The genre model uses normalized 19-genre vectors; hybrid combines normalized item CF and genre scores. Novelty is mean self-information from Laplace-smoothed training positive counts; diversity is average pairwise genre-cosine dissimilarity.
+
+Recreate Phase 2 using the official archive:
+```bash
+OPENBLAS_NUM_THREADS=2 python phase2.py
+```
+
+Next: validate cold-item strategies and additional rolling time windows, quantify uncertainty, and test candidate retrieval latency.
+
 ## Phase 1: measured results
 
-[Dashboard (GitHub Pages once enabled)](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/) · [Benchmark artifact](docs/results.json)
+[Dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Benchmark artifact](docs/results.json)
 
 MovieLens 100K (100,000 observed ratings); a global 80/20 time split with ties assigned to test at 1998-03-07 02:21:09 UTC. Rating ≥4 defines relevance. Every unseen, train-known item is eligible for recommendation. No random negative sampling.
 
@@ -43,9 +84,9 @@ Open http://localhost:8000. The official archive is downloaded locally if missin
 
 ## What's next
 
-1. Cold-start evaluation for new users/items and earlier chronological validation for model selection.
-2. Matrix factorization, hybrid content and collaborative retrieval; compare on a fixed held-out benchmark.
-3. Roll-forward validation, uncertainty intervals and diversity/novelty measures.
+1. Cold-item retrieval using metadata available at serving time.
+2. Roll-forward validation, uncertainty intervals and expanded hyperparameter search.
+3. Two-tower candidate retrieval and latency profiling.
 4. Measurement design for an online recommendation A/B experiment.
 
 Historical explicit ratings are not causal evidence of exposure or business value. Unrated items are unobserved, not proven negatives. No production latency or revenue benchmark has been measured.

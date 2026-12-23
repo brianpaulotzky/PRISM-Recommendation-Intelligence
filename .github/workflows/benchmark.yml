@@ -22,10 +22,14 @@ jobs:
           echo "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229  data/ml-100k.zip" | sha256sum --check
       - run: python prism.py --output /tmp/results.json
       - run: python verify_results.py docs/results.json /tmp/results.json
+      - run: python phase2.py --output /tmp/phase2.json
+      - run: python verify_results.py docs/phase2.json /tmp/phase2.json
       - uses: actions/upload-artifact@v4
         with:
           name: prism-benchmark
-          path: /tmp/results.json
+          path: |
+            /tmp/results.json
+            /tmp/phase2.json
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/dashboard_smoke.py

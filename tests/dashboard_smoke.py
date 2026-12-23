@@ -20,6 +20,13 @@ try:
             page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
+            page.locator("#p2rows tr").first.wait_for()
+            assert page.locator("#p2rows tr").count()==6
+            assert "SVD-16" in page.locator("#p2finding").inner_text()
+            page.locator("#cohort").select_option("cold_onboard")
+            assert "Item cosine CF" in page.locator("#p2finding").inner_text()
+            page.locator("#cohort").select_option("cold_zero")
+            assert page.locator("#p2rows tr").count()==1
             assert page.locator("#rows tr").count()==2
             assert "0.1596" in page.locator("#finding").inner_text()
             page.locator("#metric").select_option("coverage")
