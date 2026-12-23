@@ -2,6 +2,29 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 4: pairwise learning-to-rank, sequential preferences and re-ranking
+
+[Dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 4 benchmark artifact](docs/phase4.json)
+
+A linear pairwise ranker learns 8 training-only features using 12,895 positive-minus-negative feature pairs from the 40–50% and 50–60% chronological windows. Candidate features include popularity, item CF, SVD, long-horizon genre, recency-weighted genre and CF (14-day half-life), positive timestamp-group transitions and cold-item status. The objective is L2-regularized logistic pairwise loss. Explicit low ratings and sampled unobserved items are training negatives; unobserved items are not proven dislikes. All final candidates compete during evaluation, with rated items masked.
+
+Two later rolling validation windows (60–70%, 70–80%) select quota and MMR (maximum marginal relevance) settings by mean cold recall, requiring at least 95% of the unmodified ranker's mean overall NDCG@10. User history and all item statistics are rebuilt for each cutoff. Final test remains the original 80–100% held-out ratings; no final labels are used for selection. Selected policy: **10% new-item quota, no MMR penalty**. Earlier-window mean NDCG 0.1066 vs floor 0.1048; mean cold recall 0.0614. MMR and quotas are deliberately separate levers. Quotas reserve remaining new-item slots late in list construction (nearest integer, ties-to-even); existing cold selections count toward the quota.
+
+| Full-catalog model @10 | Overall NDCG | Known-item NDCG | New-item recall | New-item slots | Genre diversity |
+|---|---:|---:|---:|---:|---:|
+| Popularity | 0.1533 | 0.1596 | 0.0000 | 0% | 0.7054 |
+| SVD | 0.1635 | 0.1700 | 0.0000 | 0% | 0.7153 |
+| Recent sequence | 0.1557 | 0.1623 | 0.0000 | 0% | 0.4194 |
+| Pairwise ranker | 0.1655 | 0.1727 | 0.0000 | 0% | 0.6569 |
+| Ranker + MMR 0.15 | **0.1698** | **0.1769** | 0.0000 | 0% | 0.7301 |
+| Selected quota 10% | 0.1574 | 0.1628 | 0.0530 | 10% | 0.6321 |
+| Quota 20% | 0.1488 | 0.1523 | 0.1076 | 20% | 0.6050 |
+| Quota 30% | 0.1411 | 0.1436 | 0.1530 | 30% | 0.5649 |
+
+The validation-selected quota raises new-movie recall from 0 to 5.30%, at a 4.9% relative overall NDCG cost. The 30% quota reaches 15.30% cold recall but costs 14.7% NDCG; the MMR-only policy yields the largest overall NDCG among the illustrated settings (exploratory test comparison, not validation-chosen). Neither proves business lift. The final test includes 98 training-known users, 1,612 positives, 95 warm-target users and 22 cold-target users (41 cold positives); groups overlap. Unlike Phase 2, warm-target metrics include cold candidates in the full catalog. New catalog metadata is assumed available at cutoff, and the cold validation cohorts are small (5 and 19 users); stability across additional windows is an open question.
+
+Reproduce with `OPENBLAS_NUM_THREADS=2 python phase4.py`. All 15 candidate ranking settings and 3 depths are saved in the JSON; the interactive scatter shows the relevance–new item recall frontier rather than presenting a post-hoc policy as the validation winner.
+
 ## Phase 3: neural retrieval and cold-item benchmarking
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 3 benchmark artifact](docs/phase3.json)
