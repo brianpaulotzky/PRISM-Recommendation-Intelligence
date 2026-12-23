@@ -24,12 +24,15 @@ jobs:
       - run: python verify_results.py docs/results.json /tmp/results.json
       - run: python phase2.py --output /tmp/phase2.json
       - run: python verify_results.py docs/phase2.json /tmp/phase2.json
+      - run: python phase3.py --output /tmp/phase3.json
+      - run: python verify_phase3.py docs/phase3.json /tmp/phase3.json
       - uses: actions/upload-artifact@v4
         with:
           name: prism-benchmark
           path: |
             /tmp/results.json
             /tmp/phase2.json
+            /tmp/phase3.json
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/dashboard_smoke.py

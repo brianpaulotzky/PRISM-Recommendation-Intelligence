@@ -2,6 +2,50 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## Phase 3: neural retrieval and cold-item benchmarking
+
+[Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 3 benchmark artifact](docs/phase3.json)
+
+Two architectures are trained with NumPy, deterministic seed 42, Adam, binary cross-entropy, one sampled unobserved train-known negative per positive rating, learned 16-dimensional user/item embeddings and 32-unit ReLU towers. User features are mean normalized positive genre vectors and item features are normalized 19-genre vectors. Target genres are removed from the training user profile for the positive target. User and item ID dropout (15% and 25%) allow metadata-only inference for unseen IDs; their sentinel embeddings stay zero. The two-tower score is a dot product; neural collaborative filtering (NCF) uses an MLP on concatenated user/item tower vectors and their elementwise products. Neither is an approximate-nearest-neighbor service.
+
+Training epochs are selected from 6 and 12 against the earlier chronological validation period; both selected 12. Refitting uses only the original 79,999 pre-test ratings. The 95-user warm test cohort and candidate catalog are unchanged.
+
+| Warm model @10 | NDCG | Recall | Coverage |
+|---|---:|---:|---:|
+| Popularity | 0.1596 | 0.1078 | 0.0458 |
+| Item cosine CF | 0.1500 | 0.0672 | 0.0743 |
+| Genre content (Phase 2) | 0.0557 | 0.0295 | 0.1244 |
+| SVD-16 | **0.1727** | 0.1043 | 0.1640 |
+| ALS-16 | 0.1686 | **0.1113** | **0.2450** |
+| Hybrid-0.75 | 0.1499 | 0.0691 | 0.0786 |
+| Two-tower | 0.1608 | 0.0766 | 0.1238 |
+| NCF | 0.1439 | 0.0698 | 0.0978 |
+
+The deeper models do not beat the existing SVD/ALS baselines on warm relevance or catalog exposure. The Phase 3 genre baseline has slightly different floating-point tie ordering from Phase 2; the dashboard preserves Phase 2 numbers for direct warm comparison.
+
+### Cold-item challenge
+
+22 previously known users have 41 positive held-out ratings on 66 movies with no training interactions. Movie genre metadata is assumed to be available at evaluation time (actual historical catalog availability is not known). The cold-only pool and full-catalog pool are different evaluations.
+
+| Model | Cold-only NDCG@10 | Cold-only Recall@10 | Full-catalog cold Recall@10 |
+|---|---:|---:|---:|
+| Popularity (cold scores all tied) | 0.2246 | 0.5424 | 0.0000 |
+| Genre content | 0.2132 | 0.4076 | **0.0530** |
+| Two-tower | **0.3506** | **0.6470** | 0.0000 |
+| NCF | 0.3150 | 0.5561 | 0.0152 |
+
+The two-tower model leads within the cold-only pool, but it retrieves no cold positives in the full catalog. This exposes a need for calibration, an exploration quota and a larger temporally validated benchmark; it is not evidence of production lift. Popularity's cold-only result reflects deterministic item-order tie-breaking, not learned popularity.
+
+### Measured retrieval latency
+
+Single-query CPU scoring with cached item vectors plus exact top-20 selection, 95 warm queries (not a server SLA):
+- Two-tower P50 0.176 ms / P95 1.153 ms.
+- NCF P50 0.474 ms / P95 2.385 ms.
+
+The dashboard also displays a PCA scatter sample of 350 derived item embeddings, with training-known vs cold-item markers. Raw identifiers, titles, ratings and timestamps are not published.
+
+Run `OPENBLAS_NUM_THREADS=2 python phase3.py` after obtaining the official archive. `verify_phase3.py` compares deterministic outputs, excluding local latency measurements and environment metadata.
+
 ## Phase 2: matrix factorization and cold-start evaluation
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Phase 2 benchmark artifact](docs/phase2.json)
