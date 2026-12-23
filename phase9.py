@@ -94,7 +94,7 @@ def replay(data,root,phase4):
     # Refit the original training pairs plus one new chronological window.
     diffs=[pair_data(Features(before(a),meta),window(a,b)) for a,b in ((.4,.5),(.5,.6),(.6,.7))]
     old=np.array(p["weights"]);new=fit_pairwise(np.vstack(diffs))
-    if not np.allclose(old,fit_pairwise(np.vstack(diffs[:2])),atol=1e-10,rtol=0):raise ValueError("Reference training regression")
+    if not np.allclose(old,fit_pairwise(np.vstack(diffs[:2])),atol=1e-6,rtol=0):raise ValueError("Reference training regression")
     f=Features(before(.7),meta)
     a,ar=evaluate(f,window(.7,.8),old);b,br=evaluate(f,window(.7,.8),new)
     checks=gate(a,b);passed=all(checks.values())

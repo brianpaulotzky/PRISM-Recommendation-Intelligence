@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 15
     env:
       OPENBLAS_NUM_THREADS: '2'
+      OPENBLAS_CORETYPE: Haswell
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
