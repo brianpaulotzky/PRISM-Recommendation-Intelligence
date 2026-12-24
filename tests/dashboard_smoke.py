@@ -21,6 +21,14 @@ try:
             page.get_by_text("Measured offline benchmark",exact=False).wait_for()
             assert page.locator("#scatter circle").count()==350
             page.locator("#p5tiers tr").first.wait_for()
+            page.locator("#p10rows tr").first.wait_for()
+            assert page.locator("#p10rows tr").count()==9
+            assert "SVD-16" in page.locator("#p10finding").inner_text()
+            page.locator("#p10cohort").select_option("full")
+            assert page.locator("#p10rows tr").count()==20
+            assert "Quota 0% / MMR 0.15" in page.locator("#p10finding").inner_text()
+            page.locator("#p10metric").select_option("recall")
+            assert page.locator("#p10bars .bar").count()==5
             page.locator("#p9rows tr").first.wait_for()
             assert page.locator("#p9rows tr").count()==2
             assert page.locator("#p9drift .bar").count()==3

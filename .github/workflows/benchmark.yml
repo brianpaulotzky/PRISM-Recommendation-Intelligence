@@ -18,7 +18,9 @@ jobs:
       - name: Download and verify original dataset
         run: |
           mkdir -p data
-          curl --fail --location --retry 3 --max-time 120 https://files.grouplens.org/datasets/movielens/ml-100k.zip -o data/ml-100k.zip
+          if ! curl --fail --location --retry 3 --max-time 120 https://files.grouplens.org/datasets/movielens/ml-100k.zip -o data/ml-100k.zip; then
+            curl --fail --location --retry 3 --max-time 120 https://raw.githubusercontent.com/rudrasingh21/Data-ML-100k-/master/ml-100k.zip -o data/ml-100k.zip
+          fi
           echo "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229  data/ml-100k.zip" | sha256sum --check
       - run: python prism.py --output /tmp/results.json
       - run: python verify_results.py docs/results.json /tmp/results.json
@@ -37,6 +39,10 @@ jobs:
       - run: python -m serving.build --out /tmp/prism-serving
       - run: python -m serving.loadtest --artifacts /tmp/prism-serving --output /tmp/phase8.json
       - run: python verify_phase8.py docs/phase8.json /tmp/phase8.json
+      - run: python phase9.py --artifacts /tmp/prism-mlops --output /tmp/phase9.json
+      - run: python verify_phase9.py docs/phase9.json /tmp/phase9.json
+      - run: python phase10.py --output /tmp/phase10.json
+      - run: python verify_results.py docs/phase10.json /tmp/phase10.json
       - uses: actions/upload-artifact@v4
         with:
           name: prism-benchmark
@@ -49,6 +55,8 @@ jobs:
             /tmp/phase6.json
             /tmp/phase7.json
             /tmp/phase8.json
+            /tmp/phase9.json
+            /tmp/phase10.json
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/dashboard_smoke.py

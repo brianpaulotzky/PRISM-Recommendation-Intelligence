@@ -1,0 +1,278 @@
+{
+  "version": "1.0.0",
+  "dataset": "MovieLens 100K",
+  "dataset_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+  "source_sha256": {
+    "results.json": "56373eca6178e66d99c1b5450a07fd95dfcda9042d299c00215561455a6a6b11",
+    "phase2.json": "1b10448434597af19d9353636461cc20a7b70ad62c97254b332dd9364cd49e7f",
+    "phase3.json": "352f902e08eaf65857f02dbde567623f0d48933724e922f7822566b88c59f2f2",
+    "phase4.json": "82e16caea30db95b2e9bd9441c334cc93e0d154685aff59228ed4b4adf0c6823",
+    "phase5.json": "31c9c33a36b35aabab5f350b9418cf9d16bbbd7b198cbaef870f69619d0dd576",
+    "phase6.json": "7d184ce2fb5baac6796573f9dd4a483ff8a68fd1662584619b9b09321c196f2d",
+    "phase7.json": "bff00202e59e9f022559d876a17aaad157e09e747747deee4de0d5b8975d0b86",
+    "phase8.json": "d9113946af121a585ff53bbfdb09853cd475b93089408101c08f4d2f05a15f5d",
+    "phase9.json": "ab87f89aba5f79aec4d0fe46a1fc8d437a72d738db2d9214b7ca86fe40f1c85d"
+  },
+  "cohorts": {
+    "warm": {
+      "users": 95,
+      "positives": 1571,
+      "catalog": 1616,
+      "models": [
+        {
+          "model": "SVD-16",
+          "phase": 2,
+          "ndcg": 0.1726990321494228,
+          "recall": 0.1043191063163908,
+          "coverage": 0.1639851485148515,
+          "role": "Offline candidate"
+        },
+        {
+          "model": "ALS-16",
+          "phase": 2,
+          "ndcg": 0.16862259379839822,
+          "recall": 0.11130196078519529,
+          "coverage": 0.24504950495049505,
+          "role": "Offline candidate"
+        },
+        {
+          "model": "Two-tower",
+          "phase": 3,
+          "ndcg": 0.1607601141436991,
+          "recall": 0.07662851345983397,
+          "coverage": 0.12376237623762376,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Popularity",
+          "phase": 2,
+          "ndcg": 0.15958478855174688,
+          "recall": 0.10781791415020844,
+          "coverage": 0.04579207920792079,
+          "role": "Baseline"
+        },
+        {
+          "model": "Item cosine CF",
+          "phase": 2,
+          "ndcg": 0.15004683522751258,
+          "recall": 0.06716147856541932,
+          "coverage": 0.07425742574257425,
+          "role": "Offline candidate"
+        },
+        {
+          "model": "Hybrid-0.75",
+          "phase": 2,
+          "ndcg": 0.14993857232765087,
+          "recall": 0.06909579714027085,
+          "coverage": 0.07858910891089109,
+          "role": "Offline candidate"
+        },
+        {
+          "model": "NCF",
+          "phase": 3,
+          "ndcg": 0.1438789627697729,
+          "recall": 0.06979810144907199,
+          "coverage": 0.09777227722772278,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Genre content",
+          "phase": 2,
+          "ndcg": 0.055727965140799494,
+          "recall": 0.029544495481510943,
+          "coverage": 0.12438118811881188,
+          "role": "Offline candidate"
+        },
+        {
+          "model": "Genre content (Phase 3)",
+          "phase": 3,
+          "ndcg": 0.04121132219822897,
+          "recall": 0.031834266634466334,
+          "coverage": 0.11943069306930693,
+          "role": "Historical diagnostic"
+        }
+      ]
+    },
+    "full": {
+      "users": 98,
+      "positives": 1612,
+      "catalog": 1682,
+      "models": [
+        {
+          "model": "Quota 0% / MMR 0.15",
+          "phase": 4,
+          "ndcg": 0.16977940022614757,
+          "recall": 0.10305607947636701,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Pairwise ranker",
+          "phase": 4,
+          "ndcg": 0.16546108995226444,
+          "recall": 0.10255695500970928,
+          "coverage": 0.07788347205707491,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 0% / MMR 0.3",
+          "phase": 4,
+          "ndcg": 0.16487631138400674,
+          "recall": 0.10348192013067947,
+          "coverage": 0.07788347205707491,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "SVD",
+          "phase": 4,
+          "ndcg": 0.16350580498639405,
+          "recall": 0.09822296223295186,
+          "coverage": 0.15636147443519618,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 10% / MMR 0.15",
+          "phase": 4,
+          "ndcg": 0.16025202160020932,
+          "recall": 0.08816935076634655,
+          "coverage": 0.08739595719381689,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 10% / MMR 0.3",
+          "phase": 4,
+          "ndcg": 0.1582985738429449,
+          "recall": 0.09852684059921386,
+          "coverage": 0.0802615933412604,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 10% / MMR 0",
+          "phase": 4,
+          "ndcg": 0.15739368956746616,
+          "recall": 0.08896492998945961,
+          "coverage": 0.07907253269916766,
+          "role": "Phase 8 reference"
+        },
+        {
+          "model": "Tail boost 0.05",
+          "phase": 5,
+          "ndcg": 0.15732486458110959,
+          "recall": 0.08896492998945961,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Tail boost 0.1",
+          "phase": 5,
+          "ndcg": 0.15716917561397195,
+          "recall": 0.08896492998945961,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Tail boost 0.2",
+          "phase": 5,
+          "ndcg": 0.15716917561397195,
+          "recall": 0.08896492998945961,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Tail boost 0.3",
+          "phase": 5,
+          "ndcg": 0.1556931297728182,
+          "recall": 0.08739507127674376,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Recent sequence",
+          "phase": 4,
+          "ndcg": 0.15566451246703605,
+          "recall": 0.09375562177779793,
+          "coverage": 0.13436385255648037,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 20% / MMR 0.15",
+          "phase": 4,
+          "ndcg": 0.15551957706775293,
+          "recall": 0.08618812487053419,
+          "coverage": 0.08561236623067776,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Popularity",
+          "phase": 4,
+          "ndcg": 0.15327547465451244,
+          "recall": 0.10001340203694119,
+          "coverage": 0.04399524375743163,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 20% / MMR 0.3",
+          "phase": 4,
+          "ndcg": 0.15033057682387277,
+          "recall": 0.09084550233050373,
+          "coverage": 0.07966706302021404,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 30% / MMR 0.15",
+          "phase": 4,
+          "ndcg": 0.15025641804361214,
+          "recall": 0.08797872516695085,
+          "coverage": 0.08323424494649227,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 20% / MMR 0",
+          "phase": 4,
+          "ndcg": 0.14875631788678922,
+          "recall": 0.08072327627843469,
+          "coverage": 0.07907253269916766,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Tail boost 0.5",
+          "phase": 5,
+          "ndcg": 0.1476275393380409,
+          "recall": 0.0757805870407899,
+          "coverage": 0.09274673008323424,
+          "role": "Guardrail missed"
+        },
+        {
+          "model": "Quota 30% / MMR 0.3",
+          "phase": 4,
+          "ndcg": 0.14466272197189095,
+          "recall": 0.0892945375894701,
+          "coverage": 0.0802615933412604,
+          "role": "Historical diagnostic"
+        },
+        {
+          "model": "Quota 30% / MMR 0",
+          "phase": 4,
+          "ndcg": 0.14108842555743584,
+          "recall": 0.07096557944977949,
+          "coverage": 0.07788347205707491,
+          "role": "Historical diagnostic"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "ratings": 100000,
+    "observational": true,
+    "simulated_feedback_phases": [
+      6,
+      7
+    ],
+    "http_timed_requests": 5760,
+    "http_unexpected_errors": 0,
+    "mlops_gate_passed": 4,
+    "mlops_gate_total": 4,
+    "rollback_verified_requests": 10,
+    "production_deployed": false
+  }
+}

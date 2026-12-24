@@ -2,6 +2,61 @@
 
 PRISM is a reproducible offline recommendation benchmark for companies interested in improving content or product discovery. It measures ranking quality and catalog exposure before a business invests in more complex personalization. It does not claim a measured engagement, conversion or revenue lift.
 
+## v1.0 — enterprise portfolio release
+
+[Live interactive dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Model cards & governance](MODEL_CARDS.md) · [System architecture](ARCHITECTURE.md) · [Release index](docs/phase10.json) · [Release audit](RELEASE_AUDIT.md)
+
+### What a company could do with PRISM
+
+Compare content or product discovery strategies before spending on live experimentation, identify underexposed catalog items, evaluate cold-start behavior, and rehearse safe model rollouts. PRISM provides offline evidence and an engineering demonstration, not a measured revenue, conversion or retention gain.
+
+### Executive evidence
+
+| Evaluation scope | Measured result |
+|---|---|
+| Dataset | 100,000 MovieLens ratings; checksum-pinned |
+| Warm catalog leaderboard | SVD-16: NDCG@10 **0.172699**, 95 users, 1,616 candidates |
+| Full catalog diagnostic leaderboard | Quota 0% / MMR 0.15: NDCG@10 **0.169779**, 98 users, 1,682 candidates |
+| Frozen serving reference | Quota 10% / MMR 0: NDCG@10 **0.157394**, 10% new-item slots |
+| Local HTTP benchmark | 5,760 timed requests, zero unexpected errors (synthetic workload) |
+| Local MLOps replay | 4/4 promotion gates; 10/10 restored API responses |
+
+The two leaderboards have separate candidate sets and cohorts; they do not establish a global winner. The highest full-catalog historical score is a diagnostic, not the selected reference. Phase 10 derives 29 entries from existing measured artifacts (9 warm, 20 full); no new model performance is invented. Phase 6–7 reward metrics are **synthetic** and excluded from the ranking leaderboard. Phase 9 uses different historical windows and is shown separately. The dashboard retains the observation-level scatter sample, permanent dark theme and all earlier sections.
+
+### Architecture
+
+```mermaid
+flowchart LR
+ A[Verified data] --> B[Chronological evaluation]
+ B --> C[Retrieval / ranking]
+ C --> D[Quality / exposure gates]
+ D --> E[Registry / local API]
+ E --> F[Monitoring / replay]
+ F --> G[Aggregate reports]
+ G --> H[GitHub Pages]
+```
+
+See [full architecture](ARCHITECTURE.md) for actual/synthetic boundaries, and [model cards](MODEL_CARDS.md) for limitations, controls and proposed production review.
+
+### Portfolio accomplishment examples
+
+- Built a ten-phase recommendation intelligence platform on MovieLens 100K, benchmarking collaborative filtering, factorization, neural retrieval, learning-to-rank and exposure-aware re-ranking using chronological validation.
+- Implemented checksum-verified FastAPI/Docker serving and monitored 5,760 timed local HTTP requests with zero unexpected errors under a synthetic workload.
+- Developed reproducible champion–challenger replay, drift monitoring and rollback checks, improving retrospective recall@10 from 0.07859 to 0.08509 (+8.27%) while preserving 10% new-item exposure.
+- Implemented synthetic contextual-bandit and counterfactual policy evaluation (IPS, SNIPS, doubly robust), clearly separating simulated feedback from observed ratings.
+
+### Release commands
+
+```bash
+pip install -r requirements.txt
+python phase10.py --output /tmp/phase10.json
+python verify_results.py docs/phase10.json /tmp/phase10.json
+python -m unittest discover -s tests -v
+python -m http.server 8000 --directory docs
+```
+
+The release index fingerprints all nine source JSON files. Previous phase results remain archived unchanged. Full replay and checks are documented in [RELEASE_AUDIT.md](RELEASE_AUDIT.md).
+
 ## Phase 9: automated MLOps
 
 [Live dashboard](https://brianpaulotzky.github.io/PRISM-Recommendation-Intelligence/docs/) · [Measured replay report](docs/phase9.json) · [MLOps workflow](.github/workflows/mlops.yml)
@@ -348,14 +403,9 @@ python -m http.server 8000 --directory docs
 
 Open http://localhost:8000. The official archive is downloaded locally if missing; use `--data` to provide the official ZIP. Run the dashboard from a web server rather than opening its HTML directly.
 
-## What's next
+## Future production work (outside v1.0)
 
-1. Cold-item retrieval using metadata available at serving time.
-2. Roll-forward validation, uncertainty intervals and expanded hyperparameter search.
-3. Two-tower candidate retrieval and latency profiling.
-4. Measurement design for an online recommendation A/B experiment.
-
-Historical explicit ratings are not causal evidence of exposure or business value. Unrated items are unobserved, not proven negatives. No production latency or revenue benchmark has been measured.
+Prospective randomized evaluation on new data, availability-aware catalog integration, protected cloud serving, durable monitoring and signed artifacts. Historical ratings and simulated feedback are not causal evidence of business lift.
 
 ## Data and attribution
 
@@ -365,4 +415,4 @@ Harper, F. M., & Konstan, J. A. (2015). The MovieLens Datasets: History and Cont
 
 ## Verification status
 
-Normal CI checks model unit behavior, committed result integrity, and dashboard JS syntax. The separate **PRISM full benchmark and browser validation** workflow is manually dispatched and requires access to the official data source and Playwright browser downloads. Local full-data runs produced identical JSON; the first two hosted reruns encountered TLS certificate verification failures downloading GroupLens data. Browser smoke validation has not yet completed. Do not interpret normal CI as a successful fresh dataset or browser rerun.
+Normal CI checks model behavior, aggregate integrity, dashboard JavaScript, and Docker integration with a synthetic fixture. The full benchmark and browser workflow is manual and obtains the exact archive via a checksum-verified HTTPS fallback if the primary site fails. Independent Phase 9 CI reproduces its actual MovieLens replay. See [release audit](RELEASE_AUDIT.md) for the final local run and historical CI evidence. No scheduled runs, production traffic, or live API deployment are enabled.
