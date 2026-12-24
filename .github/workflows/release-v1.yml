@@ -1,0 +1,29 @@
+name: Publish verified PRISM v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+permissions:
+  contents: read
+concurrency: prism-release-v1
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7aef901dd7194d51718b96fee9d47f9b808c2c13
+          persist-credentials: false
+      - name: Publish release for the CI-verified Phase 10 commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_COMMIT: 7aef901dd7194d51718b96fee9d47f9b808c2c13
+        run: |
+          set -euo pipefail
+          if ! gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_COMMIT" --title "PRISM v1.0.0 — Enterprise portfolio release" --notes-file CHANGELOG.md
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.0.0" --jq .sha)" = "$RELEASE_COMMIT"
+          gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" --json tagName,url,isDraft,isPrerelease
